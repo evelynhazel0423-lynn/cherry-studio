@@ -120,6 +120,12 @@ export const PRESETS_BINARY_TOOLS: BinaryToolPreset[] = [
     homepage: 'https://ntn.dev'
   },
   {
+    name: 'anydoc',
+    displayName: 'anydoc',
+    tool: 'npm:@firecrawl/anydoc',
+    repoUrl: 'https://github.com/firecrawl/anydoc'
+  },
+  {
     name: 'pi',
     displayName: 'Pi',
     tool: 'pi',

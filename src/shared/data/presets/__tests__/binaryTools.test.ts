@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
-import { isRuntimeDependency, RUNTIME_INTERPRETERS } from '../binaryTools'
+import { isRuntimeDependency, PRESETS_BINARY_TOOLS, RUNTIME_INTERPRETERS } from '../binaryTools'
+
+describe('PRESETS_BINARY_TOOLS', () => {
+  it('registers anydoc with its canonical npm recipe', () => {
+    expect(PRESETS_BINARY_TOOLS.find((tool) => tool.name === 'anydoc')).toMatchObject({
+      displayName: 'anydoc',
+      tool: 'npm:@firecrawl/anydoc',
+      repoUrl: 'https://github.com/firecrawl/anydoc'
+    })
+  })
+})
 
 describe('isRuntimeDependency', () => {
   it('recognizes every registered interpreter, bare or with core:/@version', () => {

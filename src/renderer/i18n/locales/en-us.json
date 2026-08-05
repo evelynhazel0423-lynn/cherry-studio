@@ -6531,6 +6531,7 @@
       },
       "title": "Dependencies",
       "tools": {
+        "anydoc": "Convert office documents, spreadsheets, presentations, ebooks, CSV, and PDFs to Markdown.",
         "bun": "JavaScript runtime used by MCP services and related toolchains.",
         "claude": "Anthropic's agentic coding tool for the terminal.",
         "codex": "OpenAI's open-source coding agent that can read, edit, and execute code in your local repository.",

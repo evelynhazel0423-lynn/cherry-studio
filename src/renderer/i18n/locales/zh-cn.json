@@ -6531,6 +6531,7 @@
       },
       "title": "环境依赖",
       "tools": {
+        "anydoc": "将办公文档、电子表格、演示文稿、电子书、CSV 和 PDF 转换为 Markdown。",
         "bun": "MCP 服务及相关工具链使用的 JavaScript 运行时。",
         "claude": "Anthropic 的终端智能编程工具。",
         "codex": "OpenAI 的开源编程代理，可读取、编辑和执行本地仓库中的代码。",

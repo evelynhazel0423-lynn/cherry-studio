@@ -1720,6 +1720,10 @@ describe('BinaryManager', () => {
         name: 'gemini',
         tool: 'npm:@google/gemini-cli'
       })
+      expect((service as any).resolveFixedDefinition('anydoc')).toEqual({
+        name: 'anydoc',
+        tool: 'npm:@firecrawl/anydoc'
+      })
     })
 
     it('returns undefined for a non-fixed name', () => {
