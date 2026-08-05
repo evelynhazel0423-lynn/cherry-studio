@@ -64,6 +64,47 @@ Before installing anything:
 3. **`mcp__cherry-tools__cli_install`** — install using the recipe from search (or one
    translated from trusted docs). Approval runs here.
 
+## Read or convert documents with `anydoc`
+
+Use Cherry's managed `anydoc` CLI when a shell-capable agent needs the structured
+contents of an arbitrary workspace document or the user asks for a Markdown copy. This
+is distinct from knowledge-base tools, which search documents already indexed by
+Cherry.
+
+Ensure the CLI is available before converting:
+
+1. Run `command -v anydoc` against the agent's effective PATH.
+2. If it is missing, call `mcp__cherry-tools__cli_list` and find the code-owned
+   `anydoc` preset.
+3. If it is not ready, call the approval-gated `mcp__cherry-tools__cli_install` using
+   the live schema's equivalent of
+   `{ "name": "anydoc", "tool": "npm:@firecrawl/anydoc" }`.
+4. After installation succeeds, run `command -v anydoc` again before converting.
+
+If the CLI tools are absent, approval is declined, installation fails, or the package
+has no native binding for the platform, stop and report the exact limitation. In
+particular, upstream currently publishes no Windows ARM64 binding. Do not bypass Cherry
+with `npm install -g`, `bun x`, `npx`, direct `mise` use, a remote installer, or a
+manually downloaded binary.
+
+```bash
+anydoc "report.docx"                 # Markdown to stdout
+anydoc "slides.pptx" -o "slides.md" # write to a file
+anydoc - --format csv < "data.csv"   # read CSV from stdin
+```
+
+Supported inputs include Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF
+files. Quote every path, resolve ambiguous filenames first, and never overwrite an
+existing output unless the user requested it. Content normally determines the format;
+pass `--format` only when detection cannot work, such as CSV from stdin. For large
+documents, write with `-o` and read only the needed Markdown sections instead of
+streaming the whole result into context.
+
+Exit code `0` means success, `1` means conversion failed, and `2` means invalid usage.
+Report the emitted `anydoc: <message>` error rather than retrying through another
+installer. Scanned or image-only PDFs require OCR, which `anydoc` does not provide; do
+not present an empty conversion as success.
+
 ## Don't reach around the managed environment
 
 **Do not** substitute `npm install -g`, `pipx install`, `cargo install`, `brew install`,
